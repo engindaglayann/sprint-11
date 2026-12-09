@@ -1,4 +1,4 @@
-# Kampüs Etkinlikleri — Backend REST API (Sprint 10: Kayıt, Giriş ve JWT)
+ # Kampüs Etkinlikleri — Backend REST API (Sprint 10: Kayıt, Giriş ve JWT)
 
 - **Öğrenci Adı:** Engin Dağlayan  
 - **Öğrenci Numarası:** 2416501069  
