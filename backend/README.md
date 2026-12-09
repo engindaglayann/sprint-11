@@ -1,9 +1,9 @@
- # Kampüs Etkinlikleri — Backend REST API (Sprint 10: Kayıt, Giriş ve JWT)
+# Kampüs Etkinlikleri — Backend REST API (Sprint 11: Full-Stack Entegrasyon ve CORS)
 
 - **Öğrenci Adı:** Engin Dağlayan  
 - **Öğrenci Numarası:** 2416501069  
 
-Bu proje, Kampüs Etkinlikleri platformunun Express ve Mongoose tabanlı RESTful API sunucusudur. Sprint 10 kapsamında `bcryptjs` ile parola hash'leme, `jsonwebtoken` ile JWT üretme/doğrulama, `/auth` rotaları ve etkinliklerde `owner` sahiplik kontrolü eklenmiştir.
+Bu proje, Kampüs Etkinlikleri platformunun Express ve Mongoose tabanlı RESTful API sunucusudur. `bcryptjs` ile parola hash'leme, `jsonwebtoken` ile JWT üretme/doğrulama, `/auth` rotaları, etkinliklerde `owner` sahiplik kontrolü ve Sprint 11 kapsamında yalnızca `CORS_ORIGIN` adresine izin veren CORS yapılandırması içerir.
 
 ---
 
@@ -28,7 +28,9 @@ Rastgele secret üretmek için:
 ```bash
 node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 ```
-> Not: `JWT_SECRET` tanımlı değilse `server.js` sunucuyu hata verip durdurur. Kodda yedek secret yoktur.
+> Notlar:
+> - `JWT_SECRET` tanımlı değilse `server.js` sunucuyu hata verip durdurur. Kodda yedek secret yoktur.
+> - `CORS_ORIGIN` değeri frontend adresiyle birebir eşleşmelidir (sonda `/` olmadan, örn. `http://localhost:5173`). Sunucu `app.js` içinde yalnızca `process.env.CORS_ORIGIN` adresine izin verir.
 
 ### 3. Veritabanını Doldurma (Seed)
 Koleksiyonları temizler, 1 seed kullanıcısı (hash'li parola ile) ve o kullanıcıya ait 6 başlangıç etkinliği ekler:
@@ -50,7 +52,6 @@ Veya sunucu çalışırken Newman ile:
 ```bash
 newman run requests/kampus-api.json
 ```
-Sonuç: **37 istek, 82 assertion, 0 hata**.
 
 ---
 
@@ -58,7 +59,7 @@ Sonuç: **37 istek, 82 assertion, 0 hata**.
 
 | Yöntem | Endpoint | Yetki | Başarılı | Hata |
 |---|---|---|---|---|
-| `GET` | `/health` | Herkese açık | `200` | — |
+| `GET` | `/health` | Herkese açık | `200` · `{ status, time, student }` | — |
 | `POST` | `/auth/register` | Herkese açık | `201` | `400`, `409` |
 | `POST` | `/auth/login` | Herkese açık | `200` · `{ token, user }` | `400`, `401` |
 | `GET` | `/auth/me` | `Bearer <token>` | `200` | `401` |
